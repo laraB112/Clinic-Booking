@@ -18,7 +18,6 @@ const Footer = () => {
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-300">Pages</p>
           <ul className="mt-3 space-y-2">
             <li><Link href="/about" className="transition hover:text-teal-300">About</Link></li>
-            <li><Link href="/services" className="transition hover:text-teal-300">Services</Link></li>
             <li><Link href="/appointments" className="transition hover:text-teal-300">Appointments</Link></li>
           </ul>
         </div>

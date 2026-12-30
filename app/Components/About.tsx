@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 const About = () => {
   return (
     <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
@@ -18,12 +16,6 @@ const About = () => {
           <p className="mt-4 text-base leading-relaxed text-slate-600 sm:mt-5 sm:text-lg">
             Rana Dental Clinic provides general and cosmetic dental care for the whole family.
           </p>
-          <Link
-            href="/services"
-            className="mt-8 inline-flex items-center gap-2 font-medium text-teal-700 transition hover:gap-3 hover:text-teal-800"
-          >
-            Explore our services <span aria-hidden="true">→</span>
-          </Link>
         </div>
       </div>
     </section>
