@@ -11,34 +11,6 @@ A REST API built with Next.js 16 and TypeScript for managing appointments at a d
 - Node.js
 - In-memory data storage
 
-## Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone YOUR_REPOSITORY_URL
-```
-
-### 2. Navigate to the project folder
-
-```bash
-cd YOUR_PROJECT_FOLDER
-```
-
-### 3. Install dependencies
-
-```bash
-npm install
-```
-
-### 4. Start the development server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
 ## Data Storage
 
 The project does not use a database. Appointment data is stored in an in-memory array in:
