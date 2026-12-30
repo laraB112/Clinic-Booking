@@ -71,14 +71,13 @@ However, `trim()` does not remove every invisible character. In particular, it d
 I discovered this by sending a POST request with a patient name containing only `\u200B`. The API unexpectedly returned `201 Created` and saved the appointment instead of returning `400 Bad Request`.
 
 ## How I fixed it:
-
-I asked the AI to explain different possible solutions before making any changes. After comparing the options, I chose to require at least one Unicode letter or digit using:
+I asked the AI to explain different possible solutions before making any changes. After comparing the options, I chose to require at least one Unicode letter in both the `patient` and `service` fields using:
 
 ```typescript
-/[\p{L}\p{N}]/u.test(value)
+!/\p{L}/u.test(value)
 ```
 
-This allows names containing letters from different languages, including Arabic, while rejecting values containing only invisible characters.
+This allows names and service descriptions containing letters from different languages, including Arabic, while rejecting values containing only numbers, spaces, or invisible characters.
 
 ## 409 Conflict Logic
 

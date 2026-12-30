@@ -17,7 +17,7 @@ The project does not use a database. Appointment data is stored in an in-memory 
 
 `lib/appointments.ts`
 
-The data resets when the development server restarts.
+The data resets whenever the server process restarts.
 
 ## Appointment Structure
 
@@ -29,8 +29,10 @@ Each appointment contains the following fields:
 | `patient` | string | Patient's name |
 | `service` | string | Requested dental service |
 | `date` | string | Appointment date (`YYYY-MM-DD`) |
-| `time` | string | Appointment time (`HH:MM`) |
+| `time` | string | Appointment time (`HH:MM`, 24-hour format) |
 | `status` | string | Current appointment status |
+
+The `patient` and `service` fields must each contain at least one Unicode letter. Letters from different languages, including Arabic, are supported.
 
 ### Allowed Statuses
 
@@ -65,7 +67,7 @@ New appointments are assigned the `pending` status by default.
 }
 ```
 
-The API validates the required fields, checks whether the requested slot is available, and creates the appointment with a `pending` status.
+The API validates the required fields, checks whether the requested slot is available, generates an ID, and creates the appointment with a `pending` status.
 
 ### Update an Appointment
 
@@ -77,7 +79,7 @@ The API validates the required fields, checks whether the requested slot is avai
 }
 ```
 
-Only the appointment status can be updated.
+Only the appointment status can be updated. Allowed values are `pending`, `confirmed`, and `cancelled`.
 
 ## Double-Booking Prevention (409 Conflict)
 
@@ -88,13 +90,13 @@ The API prevents two active appointments from using the same date and time.
 - When creating an appointment, the API checks whether another active appointment already uses the requested slot.
 - When reactivating a cancelled appointment, the API checks again to make sure the slot has not been taken in the meantime.
 
-If a conflict is detected, the API returns `409 Conflict` without saving the conflicting booking or changing the cancelled appointment's status.
+If a conflict is detected, the API returns `409 Conflict` without creating a duplicate booking or changing the existing appointment's status.
 
 ## Error Handling
 
 | Status Code | Description |
 |---|---|
-| 400 | Missing or invalid request fields |
+| 400 | Invalid JSON, missing fields, or invalid field values |
 | 404 | Appointment ID not found or invalid |
 | 409 | Requested appointment slot is already taken |
 

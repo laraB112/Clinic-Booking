@@ -6,21 +6,16 @@ import type { Appointment, AppointmentStatus } from "@/lib/appointments";
 
 const statuses: AppointmentStatus[] = ["pending", "confirmed", "cancelled"];
 
-// Colours for the status dropdown in each row.
 const statusStyles: Record<AppointmentStatus, string> = {
   pending: "border-amber-200 bg-amber-50 text-amber-800",
   confirmed: "border-teal-200 bg-teal-50 text-teal-800",
   cancelled: "border-slate-200 bg-slate-100 text-slate-500",
 };
 
-// The list arrives alr
-// eady loaded from the server (see app/appointments/page.tsx).
-// This component only handles the clicks: changing a status and deleting.
 const AppointmentsTable = ({ appointments }: { appointments: Appointment[] }) => {
   const router = useRouter();
   const [error, setError] = useState("");
 
-  // UPDATE: change the status with PATCH /api/appointments/[id].
   const handleStatusChange = async (id: number, status: AppointmentStatus) => {
     setError("");
 
@@ -35,11 +30,9 @@ const AppointmentsTable = ({ appointments }: { appointments: Appointment[] }) =>
       setError(data.message);
     }
 
-    // Ask the server for the latest list, so the table shows what the API really has.
     router.refresh();
   };
 
-  // DELETE: remove it with DELETE /api/appointments/[id].
   const handleDelete = async (appointment: Appointment) => {
     if (!window.confirm(`Delete the appointment for ${appointment.patient}?`)) {
       return;
@@ -48,7 +41,6 @@ const AppointmentsTable = ({ appointments }: { appointments: Appointment[] }) =>
 
     const res = await fetch(`/api/appointments/${appointment.id}`, { method: "DELETE" });
 
-    // A 204 has no body, so we only read JSON when something went wrong.
     if (!res.ok) {
       const data = await res.json();
       setError(data.message);

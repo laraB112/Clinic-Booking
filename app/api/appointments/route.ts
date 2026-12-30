@@ -23,13 +23,13 @@ export async function POST(req: Request) {
         );
     }
 
-    if (typeof body.patient !== "string" || !/[\p{L}\p{N}]/u.test(body.patient)) {
+    if (typeof body.patient !== "string" ||  !/\p{L}/u.test(body.patient)) {
         return Response.json({ message: "patient is required" }, {
             status: 400
         });
     }
 
-    if (typeof body.service !== "string" || !/[\p{L}\p{N}]/u.test(body.service)) {
+    if (typeof body.service !== "string" ||  !/\p{L}/u.test(body.service)) {
         return Response.json({
             message: "service is required"
         }, {
