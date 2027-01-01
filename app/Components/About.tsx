@@ -2,7 +2,6 @@ const About = () => {
   return (
     <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
       <div className="relative overflow-hidden rounded-3xl border border-teal-100 bg-linear-to-br from-teal-50 via-white to-cyan-50 p-6 shadow-sm sm:p-10 lg:p-12">
-        {/* Decorative blurred circle in the corner */}
         <div
           aria-hidden="true"
           className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-teal-200/40 blur-3xl"

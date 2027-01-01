@@ -51,7 +51,6 @@ const AppointmentsTable = ({ appointments }: { appointments: Appointment[] }) =>
 
   return (
     <>
-      {/* Error message from the API (404 or 409) */}
       {error && (
         <p className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
@@ -88,7 +87,6 @@ const AppointmentsTable = ({ appointments }: { appointments: Appointment[] }) =>
                 <td className="px-4 py-3 text-slate-600">{appointment.date}</td>
                 <td className="px-4 py-3 text-slate-600">{appointment.time}</td>
                 <td className="px-4 py-3">
-                  {/* UPDATE: pick a new status */}
                   <select
                     value={appointment.status}
                     onChange={(e) =>

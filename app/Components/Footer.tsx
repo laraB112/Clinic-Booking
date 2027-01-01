@@ -3,7 +3,6 @@ import Link from "next/link";
 const Footer = () => {
   return (
     <footer className="bg-slate-900 text-sm text-slate-400">
-      {/* Thin teal line along the top edge */}
       <div className="h-1 bg-linear-to-r from-teal-500 via-cyan-400 to-teal-500" />
 
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:grid-cols-3 sm:gap-10 sm:px-6 sm:py-12">

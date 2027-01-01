@@ -3,11 +3,7 @@ import { connection } from "next/server";
 import { appointments } from "@/lib/appointments";
 import AppointmentsTable from "../Components/AppointmentsTable";
 
-// Server Component: reads the appointments straight from lib/appointments.ts,
-// so it needs no URL and works on any port.
 const AppointmentsList = async () => {
-  // Render on every visit, so the page always shows the latest data
-  // instead of a copy frozen at build time.
   await connection();
 
   return <AppointmentsTable appointments={appointments} />;

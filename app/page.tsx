@@ -1,7 +1,5 @@
 import About from "./Components/About";
 
-// Short highlights, taken from what the site already says about the clinic.
-// Each one has a small icon, drawn as an SVG path (a line drawing made of coordinates).
 const highlights = [
   {
     title: "General care",
@@ -26,14 +24,11 @@ const highlights = [
 const HomePage = () => {
   return (
     <>
-      {/* HERO */}
       <section className="relative isolate overflow-hidden bg-linear-to-b from-teal-50 via-white to-white px-4 pb-28 pt-16 sm:px-6 sm:pb-36 sm:pt-24 lg:pb-44 lg:pt-32">
-        {/* Dotted pattern that fades out towards the edges (decoration only) */}
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-[radial-gradient(var(--color-teal-600)_1px,transparent_1px)] bg-size-[22px_22px] opacity-15 mask-[radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
-        {/* Soft blurred circles (decoration only) */}
         <div
           aria-hidden="true"
           className="absolute -left-24 -top-24 -z-10 h-56 w-56 rounded-full bg-teal-200/50 blur-3xl sm:h-72 sm:w-72"
@@ -45,7 +40,6 @@ const HomePage = () => {
 
         <div className="mx-auto max-w-3xl text-center motion-safe:animate-fade-up">
           <span className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3 py-1 text-xs font-medium text-teal-700 shadow-sm backdrop-blur sm:px-4 sm:py-1.5 sm:text-sm">
-            {/* Dot with a gentle "ping" ring around it */}
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75 motion-safe:animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-500" />
@@ -60,7 +54,6 @@ const HomePage = () => {
             </span>
           </h1>
 
-          {/* Short teal line between the heading and the text */}
           <div className="mx-auto mt-6 h-1 w-16 rounded-full bg-linear-to-r from-teal-500 to-cyan-400 sm:mt-8" />
 
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:mt-8 sm:text-xl">
@@ -69,13 +62,11 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* HIGHLIGHTS: pulled up so the cards overlap the bottom of the hero */}
       <section className="relative z-10 mx-auto -mt-16 max-w-5xl px-4 sm:-mt-20 sm:px-6 lg:-mt-24">
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {highlights.map((item, index) => (
             <div
               key={item.title}
-              // Each card starts its fade-in a little later than the one before.
               style={{ animationDelay: `${150 + index * 120}ms` }}
               className="group rounded-2xl border border-slate-200/80 bg-white/90 p-6 shadow-lg shadow-slate-200/60 backdrop-blur transition hover:-translate-y-1 hover:border-teal-300 hover:shadow-xl hover:shadow-teal-500/10 motion-safe:animate-fade-up sm:p-7 sm:last:col-span-2 lg:last:col-span-1"
             >
