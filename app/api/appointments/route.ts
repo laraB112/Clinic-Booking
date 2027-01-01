@@ -44,6 +44,13 @@ export async function POST(req: Request) {
         );
     }
 
+    if (isPastDate(body.date)) {
+        return Response.json(
+            { message: `date cannot be in the past (today is ${getTodayLocalDate()})` },
+            { status: 400 }
+        );
+    }
+
     if (typeof body.time !== "string" || !isValidTime(body.time)) {
         return Response.json(
             { message: "time is required and must be in 24-hour HH:MM format" },
@@ -79,6 +86,18 @@ function isValidDate(value: string): boolean {
 
     const parsed = new Date(`${value}T00:00:00Z`);
     return !isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+function getTodayLocalDate(): string {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+}
+
+function isPastDate(value: string): boolean {
+    return value < getTodayLocalDate();
 }
 
 function isValidTime(value: string): boolean {
