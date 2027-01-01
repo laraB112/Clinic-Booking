@@ -10,7 +10,7 @@ export type Appointment = {
 };
 
 
-export const appointments: Appointment[] = [
+const seed: Appointment[] = [
   { id: 1, patient: "Maya Haddad", service: "Cleaning", date: "2027-01-05", time: "10:00", status: "pending" },
   { id: 2, patient: "Karim Nassar", service: "Filling", date: "2027-01-05", time: "11:00", status: "confirmed" },
   { id: 3, patient: "Lea Khoury", service: "Whitening", date: "2027-01-05", time: "14:30", status: "pending" },
@@ -19,13 +19,29 @@ export const appointments: Appointment[] = [
   { id: 6, patient: "Rami Aoun", service: "Extraction", date: "2027-01-07", time: "12:00", status: "pending" },
 ];
 
-// A slot is "taken" when another booking has the same date and time
-// and is still active. Cancelled bookings free their slot.
+// Next.js bundles the page and the API routes separately, so each would get
+// its own copy of the array. Keeping it on globalThis makes them share one.
+const globalStore = globalThis as typeof globalThis & { appointments?: Appointment[] };
+export const appointments: Appointment[] = (globalStore.appointments ??= seed);
+
+export const VISIT_LENGTH_MINUTES = 30;
+
+export function timeToMinutes(time: string): number {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+
 export function isSlotTaken(date: string, time: string): boolean {
-  return appointments.some(
-    (appointment) =>
-      appointment.date === date &&
-      appointment.time === time &&
-      appointment.status !== "cancelled"
-  );
+  const requestedStart = timeToMinutes(time);
+
+  return appointments.some((appointment) => {
+    if (appointment.date !== date || appointment.status === "cancelled") {
+      return false;
+    }
+    const existingStart = timeToMinutes(appointment.time);
+    return (
+      requestedStart < existingStart + VISIT_LENGTH_MINUTES &&
+      existingStart < requestedStart + VISIT_LENGTH_MINUTES
+    );
+  });
 }
