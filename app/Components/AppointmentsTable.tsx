@@ -12,6 +12,8 @@ const statusStyles: Record<AppointmentStatus, string> = {
   cancelled: "border-slate-200 bg-slate-100 text-slate-500",
 };
 
+const networkErrorMessage = "Something went wrong. Please check your connection and try again.";
+
 const AppointmentsTable = ({ appointments }: { appointments: Appointment[] }) => {
   const router = useRouter();
   const [error, setError] = useState("");
@@ -19,18 +21,24 @@ const AppointmentsTable = ({ appointments }: { appointments: Appointment[] }) =>
   const handleStatusChange = async (id: number, status: AppointmentStatus) => {
     setError("");
 
-    const res = await fetch(`/api/appointments/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status }),
-    });
+    try {
+      const res = await fetch(`/api/appointments/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
 
-    if (!res.ok) {
-      const data = await res.json();
-      setError(data.message);
+      if (!res.ok) {
+        const data = await res.json();
+        setError(data.message);
+        return;
+      }
+
+      router.refresh();
+    } catch (err) {
+      console.error("Failed to update appointment status:", err);
+      setError(networkErrorMessage);
     }
-
-    router.refresh();
   };
 
   const handleDelete = async (appointment: Appointment) => {
@@ -39,14 +47,20 @@ const AppointmentsTable = ({ appointments }: { appointments: Appointment[] }) =>
     }
     setError("");
 
-    const res = await fetch(`/api/appointments/${appointment.id}`, { method: "DELETE" });
+    try {
+      const res = await fetch(`/api/appointments/${appointment.id}`, { method: "DELETE" });
 
-    if (!res.ok) {
-      const data = await res.json();
-      setError(data.message);
+      if (!res.ok) {
+        const data = await res.json();
+        setError(data.message);
+        return;
+      }
+
+      router.refresh();
+    } catch (err) {
+      console.error("Failed to delete appointment:", err);
+      setError(networkErrorMessage);
     }
-
-    router.refresh();
   };
 
   return (
