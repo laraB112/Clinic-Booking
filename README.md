@@ -1,6 +1,6 @@
 # Clinic Booking REST API
 
-A REST API built with Next.js 16 and TypeScript for managing appointments at a dental clinic. The API allows patients to create and manage bookings while preventing double bookings for the same date and time.
+A REST API built with Next.js 16 and TypeScript for managing appointments at a dental clinic. It allows patients to create and manage bookings while preventing overlapping appointments.
 
 ## Tech Stack
 
@@ -11,11 +11,30 @@ A REST API built with Next.js 16 and TypeScript for managing appointments at a d
 - Node.js
 - In-memory data storage
 
+## Getting Started
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/laraB112/Clinic-Booking
+   cd Clinic-Booking
+   ```
+2. Install the dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open `http://localhost:3000` in your browser. The appointments page is at `/appointments`.
+
 ## Data Storage
 
 The project does not use a database. Appointment data is stored in an in-memory array in:
 
 `lib/appointments.ts`
+
+The array is kept on `globalThis` so the appointments page and API routes use the same copy. This way, when a booking is created through the API, it also appears on the appointments page.
 
 The data resets whenever the server process restarts.
 
@@ -33,6 +52,8 @@ Each appointment contains the following fields:
 | `status` | string | Current appointment status |
 
 The `patient` and `service` fields must each contain at least one Unicode letter. Letters from different languages, including Arabic, are supported.
+
+The `date` must be a real calendar date (for example, `2027-02-30` is rejected) and cannot be earlier than today. "Today" is based on the server's local date. Booking for today's date is allowed.
 
 ### Allowed Statuses
 
@@ -83,12 +104,22 @@ Only the appointment status can be updated. Allowed values are `pending`, `confi
 
 ## Double-Booking Prevention (409 Conflict)
 
-The API prevents two active appointments from using the same date and time.
+Every visit lasts 30 minutes. The API prevents two active appointments on the same date from overlapping.
 
 - Appointments with `pending` or `confirmed` statuses occupy their time slots.
 - Cancelled appointments free their time slots.
-- When creating an appointment, the API checks whether another active appointment already uses the requested slot.
+- When creating an appointment, the API checks whether its 30-minute visit overlaps another active appointment on the same date.
 - When reactivating a cancelled appointment, the API checks again to make sure the slot has not been taken in the meantime.
+
+For example, if a `10:00` appointment is active (it lasts until `10:30`):
+
+| Requested time | Result |
+|---|---|
+| `09:30` | Allowed, because it ends exactly at `10:00` |
+| `09:45` | 409, because it overlaps the start of the `10:00` visit |
+| `10:00` | 409, the same slot |
+| `10:05` | 409, because it starts during the `10:00` visit |
+| `10:30` | Allowed, because it starts exactly when the `10:00` visit ends |
 
 If a conflict is detected, the API returns `409 Conflict` without creating a duplicate booking or changing the existing appointment's status.
 
@@ -96,7 +127,7 @@ If a conflict is detected, the API returns `409 Conflict` without creating a dup
 
 | Status Code | Description |
 |---|---|
-| 400 | Invalid JSON, missing fields, or invalid field values |
+| 400 | Invalid JSON, missing fields, invalid field values, or a date in the past |
 | 404 | Appointment ID not found or invalid |
 | 409 | Requested appointment slot is already taken |
 
@@ -111,8 +142,7 @@ It allows Dr. Rana to:
 - View all appointments in a table.
 - Change an appointment's status.
 - Delete an appointment.
-
-The page communicates with the REST API to retrieve and manage appointment data.
+The page gets the appointment data directly from lib/appointments.ts. It uses the API to update appointment statuses and delete appointments.
 
 ## Running the Production Build
 
