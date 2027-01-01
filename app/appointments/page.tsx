@@ -1,19 +1,14 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import type { Appointment } from "@/lib/appointments";
+import { appointments } from "@/lib/appointments";
 import AppointmentsTable from "../Components/AppointmentsTable";
 
-// Server Component: runs on the server and gets the list from our own API.
+// Server Component: reads the appointments straight from lib/appointments.ts,
+// so it needs no URL and works on any port.
 const AppointmentsList = async () => {
-  // Run on every visit, not at build time (no server is running during the build).
+  // Render on every visit, so the page always shows the latest data
+  // instead of a copy frozen at build time.
   await connection();
-
-  // On the server, fetch needs a full URL, not just "/api/...".
-  // APP_URL is set when deployed (e.g. https://your-site.com); locally it falls back to localhost.
-  const baseUrl = process.env.APP_URL ?? "http://localhost:3000";
-
-  const res = await fetch(`${baseUrl}/api/appointments`);
-  const appointments: Appointment[] = await res.json();
 
   return <AppointmentsTable appointments={appointments} />;
 };
